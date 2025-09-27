@@ -1,0 +1,49 @@
+
+<div class="fixed inset-0 bg-black bg-opacity-75 flex justify-center items-center z-50 transition-opacity duration-300" (click)="onClose()">
+  <div class="bg-gray-800 rounded-lg shadow-2xl w-full max-w-lg p-6 m-4 text-white transform transition-all duration-300 scale-95" (click)="$event.stopPropagation()">
+    <header class="flex justify-between items-center border-b border-gray-600 pb-4 mb-6">
+      <h2 class="text-2xl font-bold text-cyan-400">{{ isEditMode ? 'Edit Song' : 'Add New Song' }}</h2>
+      <button (click)="onClose()" class="text-gray-400 hover:text-white transition-colors">
+        <i class="fa-solid fa-times fa-lg"></i>
+      </button>
+    </header>
+
+    <form [formGroup]="songForm" (ngSubmit)="onSubmit()">
+      <div class="space-y-4">
+        <div>
+          <label for="title" class="block mb-2 text-sm font-medium text-gray-300">Title</label>
+          <input type="text" id="title" formControlName="title" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5" placeholder="Enter song title">
+        </div>
+
+        <div>
+          <label for="grupo" class="block mb-2 text-sm font-medium text-gray-300">Group/Artist</label>
+          <input type="text" id="grupo" formControlName="grupo" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5" placeholder="Enter group name">
+        </div>
+
+        <div>
+          <label for="integrantes" class="block mb-2 text-sm font-medium text-gray-300">Members (comma separated)</label>
+          <input type="text" id="integrantes" formControlName="integrantes" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5" placeholder="Member 1, Member 2, ...">
+        </div>
+        
+        <div>
+          <label for="imagenalbum" class="block mb-2 text-sm font-medium text-gray-300">Album Art URL</label>
+          <input type="url" id="imagenalbum" formControlName="imagenalbum" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5" placeholder="https://example.com/image.jpg">
+        </div>
+
+        <div>
+          <label for="archivoMp3" class="block mb-2 text-sm font-medium text-gray-300">MP3 File URL</label>
+          <input type="url" id="archivoMp3" formControlName="archivoMp3" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-cyan-500 focus:border-cyan-500 block w-full p-2.5" placeholder="https://example.com/song.mp3">
+        </div>
+      </div>
+
+      <footer class="flex justify-end items-center mt-8 pt-4 border-t border-gray-600">
+        <button type="button" (click)="onClose()" class="text-gray-300 bg-transparent hover:bg-gray-700 font-medium rounded-lg text-sm px-5 py-2.5 text-center mr-2 transition-colors">
+          Cancel
+        </button>
+        <button type="submit" [disabled]="songForm.invalid" class="text-white bg-cyan-600 hover:bg-cyan-700 focus:ring-4 focus:outline-none focus:ring-cyan-800 font-medium rounded-lg text-sm px-5 py-2.5 text-center disabled:bg-gray-600 disabled:cursor-not-allowed transition-colors">
+          {{ isEditMode ? 'Save Changes' : 'Add Song' }}
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>

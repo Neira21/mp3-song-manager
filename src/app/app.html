@@ -1,0 +1,139 @@
+<div class="min-h-screen bg-gray-900 p-4 sm:p-6 lg:p-8">
+  <div class="max-w-7xl mx-auto">
+    <header class="flex justify-between items-center mb-6">
+      <h1 class="text-3xl font-bold text-white tracking-tight">
+        <i class="fa-solid fa-music mr-3 text-cyan-400"></i>MP3 Manager
+      </h1>
+      <div class="flex items-center gap-4">
+        <button
+          (click)="toggleFavoritesView()"
+          class="flex items-center gap-2 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition-colors duration-200"
+        >
+          <i
+            class="fa-solid fa-heart"
+            [class.text-red-500]="showFavorites()"
+            [class.text-gray-400]="!showFavorites()"
+          ></i>
+          <span>
+            @if(showFavorites()) { Show All } @else { Favorites ({{
+              favoriteCount()
+            }}) }
+          </span>
+        </button>
+        <button
+          (click)="openAddModal()"
+          class="flex items-center gap-2 bg-cyan-500 hover:bg-cyan-600 text-white font-bold py-2 px-4 rounded-lg shadow-lg transition-transform transform hover:scale-105"
+        >
+          <i class="fa-solid fa-plus"></i>
+          <span>Add Song</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      @if (displaySongs().length > 0) {
+      <div class="overflow-x-auto bg-gray-800 rounded-lg shadow-xl">
+        <table class="w-full text-sm text-left text-gray-300">
+          <thead class="text-xs text-cyan-300 uppercase bg-gray-700/50">
+            <tr>
+              <th scope="col" class="px-6 py-3">Album Art</th>
+              <th scope="col" class="px-6 py-3">Title</th>
+              <th scope="col" class="px-6 py-3">Group</th>
+              <th scope="col" class="px-6 py-3">Members</th>
+              <th scope="col" class="px-6 py-3 text-center">Favorite</th>
+              <th scope="col" class="px-6 py-3 text-center">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (song of displaySongs(); track song.id) {
+            <tr
+              class="border-b border-gray-700 hover:bg-gray-700/50 transition-colors duration-200"
+            >
+              <td class="px-6 py-4">
+                <img
+                  [src]="song.imagenalbum"
+                  alt="Album Art"
+                  class="w-12 h-12 object-cover rounded-md shadow-md"
+                />
+              </td>
+              <td class="px-6 py-4 font-medium text-white whitespace-nowrap">
+                {{ song.title }}
+              </td>
+              <td class="px-6 py-4">{{ song.grupo }}</td>
+              <td class="px-6 py-4 text-gray-400">
+                {{ song.integrantes.join(", ") }}
+              </td>
+              <td class="px-6 py-4 text-center">
+                <button
+                  (click)="handleToggleFavorite(song.id)"
+                  class="transition-transform transform hover:scale-125 focus:outline-none"
+                  title="Toggle Favorite"
+                >
+                  <i
+                    class="fa-solid fa-heart fa-lg"
+                    [class.text-red-500]="song.isFavorite"
+                    [class.text-gray-500]="!song.isFavorite"
+                  ></i>
+                </button>
+              </td>
+              <td class="px-6 py-4 text-center">
+                <div class="flex justify-center items-center space-x-4">
+                  <a
+                    [href]="song.archivoMp3"
+                    target="_blank"
+                    class="text-green-400 hover:text-green-300 transition-colors"
+                    title="Play"
+                  >
+                    <i class="fa-solid fa-play fa-lg"></i>
+                  </a>
+                  <button
+                    (click)="openEditModal(song)"
+                    class="text-yellow-400 hover:text-yellow-300 transition-colors"
+                    title="Edit"
+                  >
+                    <i class="fa-solid fa-pencil fa-lg"></i>
+                  </button>
+                  <button
+                    (click)="handleDelete(song.id)"
+                    class="text-red-500 hover:text-red-400 transition-colors"
+                    title="Delete"
+                  >
+                    <i class="fa-solid fa-trash fa-lg"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      } @else {
+      <div class="text-center py-16 px-6 bg-gray-800 rounded-lg shadow-xl">
+        @if (showFavorites() && favoriteCount() === 0) {
+        <i class="fa-solid fa-heart-crack fa-4x text-gray-500 mb-4"></i>
+        <h2 class="text-xl font-semibold text-white">No Favorite Songs Yet</h2>
+        <p class="text-gray-400 mt-2">
+          Click the heart icon on a song to add it to your favorites.
+        </p>
+        } @else {
+        <i
+          class="fa-solid fa-compact-disc fa-4x text-gray-500 mb-4 animate-spin-slow"
+        ></i>
+        <h2 class="text-xl font-semibold text-white">No Songs Found</h2>
+        <p class="text-gray-400 mt-2">
+          Click "Add Song" to start building your music collection.
+        </p>
+        }
+      </div>
+      }
+    </main>
+  </div>
+</div>
+
+@if (isModalOpen()) {
+<app-song-form
+  [song]="editingSong()"
+  (save)="handleSave($event)"
+  (close)="closeModal()"
+></app-song-form>
+}
